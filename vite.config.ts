@@ -40,6 +40,7 @@ function catalogMeta(): Plugin {
 }
 
 export default defineConfig({
+  base: "/wannaeat-catalog/",
   plugins: [catalogMeta()],
   resolve: {
     alias: {

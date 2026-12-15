@@ -1,5 +1,5 @@
 import { PageFlip } from "page-flip";
-import { loadCatalog, pageAssets, pageLabel, type Catalog } from "./catalog";
+import { assetUrl, loadCatalog, pageAssets, pageLabel, type Catalog } from "./catalog";
 import { ZoomController, type ZoomPage } from "./zoom";
 import "./styles.css";
 
@@ -41,7 +41,7 @@ async function start(): Promise<void> {
   }
 
   edition.textContent = `產品型錄 · ${catalog.version}`;
-  download.href = `/${catalog.pdf.replace(/^\//, "")}`;
+  download.href = assetUrl(catalog.pdf);
   download.download = catalog.pdfFileName;
   document.title = catalog.documentTitle;
 

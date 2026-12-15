@@ -30,8 +30,15 @@ export type PageAssets = {
   thumb: string;
 };
 
+/** Public file URL, including the GitHub Pages project base (`/wannaeat-catalog/`). */
+export function assetUrl(path: string): string {
+  const base = import.meta.env.BASE_URL;
+  const prefix = base.endsWith("/") ? base : `${base}/`;
+  return `${prefix}${path.replace(/^\//, "")}`;
+}
+
 export function loadCatalog(): Promise<Catalog> {
-  return fetch("/catalog/catalog.json", { cache: "no-cache" }).then((response) => {
+  return fetch(assetUrl("catalog/catalog.json"), { cache: "no-cache" }).then((response) => {
     if (!response.ok) throw new Error("找不到型錄設定 catalog.json");
     return response.json() as Promise<Catalog>;
   });
@@ -43,10 +50,10 @@ export function pageAssets(catalog: Catalog, pageNumber: number): PageAssets {
   const pages = catalog.pageDir.replace(/\/$/, "");
   const thumbs = catalog.thumbDir.replace(/\/$/, "");
   return {
-    webp: `/${pages}/${name}.webp`,
-    jpeg: `/${pages}/${name}.jpg`,
-    small: `/${pages}/${name}-sm.webp`,
-    thumb: `/${thumbs}/${name}.webp`,
+    webp: assetUrl(`${pages}/${name}.webp`),
+    jpeg: assetUrl(`${pages}/${name}.jpg`),
+    small: assetUrl(`${pages}/${name}-sm.webp`),
+    thumb: assetUrl(`${thumbs}/${name}.webp`),
   };
 }
 

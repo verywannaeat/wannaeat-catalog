@@ -18,7 +18,15 @@ npm run build
 npm run preview
 ```
 
-`dist/` is the static site.
+`dist/` is the static site. The production build uses Vite `base` `/wannaeat-catalog/`, so open the preview at `http://127.0.0.1:4173/wannaeat-catalog/`.
+
+## Published site
+
+The public catalog is on GitHub Pages, with no sign-in:
+
+https://verywannaeat.github.io/wannaeat-catalog/
+
+Pushes to `main` run `.github/workflows/pages.yml`, which builds this site and deploys the `dist/` folder. `siteUrl` in `catalog.json` is that address, so `og:url` and `og:image` are absolute. Deep links keep the hash, for example `https://verywannaeat.github.io/wannaeat-catalog/#page/5`.
 
 ## Swap in a new catalog
 
@@ -52,7 +60,7 @@ Page files are numbered from `01` up to the page count (use more digits only whe
 - `imageWidth` and `imageHeight` are the full-page pixel size. The book uses that aspect ratio.
 - `sections` are optional jump labels. `page` is the 1-based page number.
 - `documentTitle` and `description` become the browser title and the Open Graph text at build time.
-- `siteUrl` is the public origin, with no trailing slash, so `og:image` is an absolute URL (needed for LINE and WhatsApp). Point it at the live address, and set `ogImage` to the cover JPEG (`catalog/og.jpg`).
+- `siteUrl` is the public address with no trailing slash, including the GitHub Pages project path, so `og:url` and `og:image` are absolute (needed for LINE and WhatsApp). The live value is `https://verywannaeat.github.io/wannaeat-catalog`. Set `ogImage` to the cover JPEG (`catalog/og.jpg`).
 - `version` is shown in the header.
 
 After editing `catalog.json` or the images, restart `npm run dev` or run `npm run build`. Title and Open Graph tags are filled from `catalog.json` when the page is served or built. Deep links such as `#page/5` keep working as long as `pageCount` includes that page.
