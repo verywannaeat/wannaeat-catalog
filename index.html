@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>__TITLE__</title>
+    <meta name="description" content="__DESCRIPTION__" />
+    <meta name="theme-color" content="#f4efe6" />
+    <meta name="apple-mobile-web-app-title" content="好饗初美味" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="__OG_URL__" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="好饗初美味 Wanna Eat" />
+    <meta property="og:title" content="__TITLE__" />
+    <meta property="og:description" content="__DESCRIPTION__" />
+    <meta property="og:url" content="__OG_URL__" />
+    <meta property="og:image" content="__OG_IMAGE__" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="__OG_IMAGE_WIDTH__" />
+    <meta property="og:image:height" content="__OG_IMAGE_HEIGHT__" />
+    <meta property="og:image:alt" content="好饗初美味 Wanna Eat 產品型錄封面" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="__TITLE__" />
+    <meta name="twitter:description" content="__DESCRIPTION__" />
+    <meta name="twitter:image" content="__OG_IMAGE__" />
+    <link rel="preload" as="image" href="/catalog/pages/01.webp" type="image/webp" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-zh">好饗初美味</span>
+          <span class="brand-en">Wanna Eat</span>
+        </div>
+        <p class="edition" id="edition">產品型錄</p>
+      </header>
+
+      <main class="stage" id="stage">
+        <button class="nav nav-prev" id="prev" type="button" aria-label="上一頁" title="上一頁 (←)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+        </button>
+
+        <div class="book-frame" id="book-frame">
+          <div id="book"></div>
+        </div>
+
+        <button class="nav nav-next" id="next" type="button" aria-label="下一頁" title="下一頁 (→)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
+        </button>
+
+        <div class="zoom" id="zoom" hidden>
+          <div class="zoom-surface" id="zoom-surface"></div>
+        </div>
+      </main>
+
+      <footer class="dock">
+        <div class="sections" id="sections" hidden></div>
+        <div class="thumbs" id="thumbs" role="listbox" aria-label="頁面縮圖"></div>
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button class="tool" id="tool-prev" type="button" aria-label="上一頁">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+            </button>
+            <p class="indicator" id="indicator" aria-live="polite">1 / 24</p>
+            <button class="tool" id="tool-next" type="button" aria-label="下一頁">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
+            </button>
+          </div>
+          <div class="toolbar-group">
+            <button class="tool" id="zoom-out" type="button" aria-label="縮小" title="縮小 (−)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10" /></svg>
+            </button>
+            <button class="tool" id="zoom-in" type="button" aria-label="放大" title="放大 (+)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v10M7 12h10" /></svg>
+            </button>
+            <button class="tool" id="grid-toggle" type="button" aria-label="頁面一覽" aria-pressed="false" title="頁面一覽">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z" /></svg>
+            </button>
+            <button class="tool" id="fullscreen" type="button" aria-label="全螢幕" title="全螢幕 (F)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M4 16v4h4M20 16v4h-4" /></svg>
+            </button>
+            <a class="tool download" id="download" href="/catalog/wannaeat-catalog-v15.pdf" download="WannaEat-Product-Catalog-v15.pdf">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 19h14" /></svg>
+              <span>PDF</span>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div class="loader" id="loader" role="status">
+      <p class="loader-zh">好饗初美味</p>
+      <p class="loader-en">Wanna Eat</p>
+      <div class="loader-bar" aria-hidden="true"><span></span></div>
+    </div>
+    <noscript>
+      <p class="noscript">請開啟 JavaScript 以翻閱產品型錄。</p>
+    </noscript>
+  </body>
+</html>
